@@ -55,7 +55,7 @@ export function DropRow({
   const highlighted = fresh || receiving !== null;
   return (
     <div
-      className={`gd-drop ${highlighted ? "gd-drop--arrived" : ""} ${receiving ? "flex-col items-stretch" : ""}`}
+      className={`gd-drop ${highlighted ? "gd-drop--arrived" : ""} ${receiving ? "gd-drop--stacked" : ""}`}
     >
       <div
         className={`gd-drop__main ${stacked || receiving ? "basis-full" : ""} ${receiving ? "flex-none" : ""}`}

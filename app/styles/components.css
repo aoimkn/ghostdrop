@@ -191,6 +191,12 @@
   color: var(--ink);
   font-family: var(--font-sans);
 }
+/* Without nowrap, a column flex line grows to its widest item, so stretched children overflow the card. */
+.gd-drop--stacked {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+}
 .gd-drop__main {
   display: flex;
   flex-direction: column;
@@ -211,7 +217,6 @@
   color: var(--ink-muted);
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
 }
 .gd-drop__expiry {
   color: var(--ink-muted);
@@ -273,7 +278,6 @@ dialog.gd-dialog {
   min-height: 44px;
   padding-block: var(--space-2);
   white-space: normal;
-  overflow-wrap: anywhere;
   text-align: center;
 }
 

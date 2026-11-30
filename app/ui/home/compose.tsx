@@ -30,7 +30,7 @@ function ItemRows({
             className="flex items-center gap-4 border-b border-border px-4 py-2 last:border-b-0"
           >
             <div className="flex min-w-0 flex-1 flex-col">
-              {first.name !== null && <span className="body break-all">{first.name}</span>}
+              {first.name !== null && <span className="body">{first.name}</span>}
               <span className="mono text-ink-muted">
                 {group.map((item) => item.type).join(", ")} &middot; {formatSize(totalSize(group))}
               </span>

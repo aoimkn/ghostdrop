@@ -24,7 +24,11 @@
 @layer base {
   html {
     word-break: auto-phrase;
+    overflow-wrap: anywhere;
     text-wrap: pretty;
+  }
+  fieldset {
+    min-inline-size: 0;
   }
   body {
     background: var(--surface);

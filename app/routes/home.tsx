@@ -185,7 +185,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             </section>
             <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-6">
               {received && (
-                <div className="gd-drop gd-drop--arrived flex-col items-stretch gap-4">
+                <div className="gd-drop gd-drop--arrived gd-drop--stacked gap-4">
                   <div className="gd-drop__main flex-none">
                     <div className="gd-drop__route label">
                       <DropRoute drop={received.drop} />

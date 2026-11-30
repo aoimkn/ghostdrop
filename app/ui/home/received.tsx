@@ -65,7 +65,7 @@ function ClipboardEntry({ entry, surface }: { entry: readonly Item[]; surface: s
             className="block max-h-60 w-full rounded-sm bg-ink/10 object-contain"
           />
         )}
-        {preview !== null && <p className="body m-0 line-clamp-3 wrap-break-word">{preview}</p>}
+        {preview !== null && <p className="body m-0 line-clamp-3">{preview}</p>}
         <button
           type="button"
           className={`gd-button label min-h-11 ${copy === "copied" ? "gd-button--secondary" : "gd-button--primary"}`}
@@ -93,7 +93,7 @@ function FileRow({ item }: { item: Item }) {
   return (
     <div className="flex items-center gap-4 border-b border-border px-4 py-2 last:border-b-0">
       <div className="flex min-w-0 flex-1 flex-col">
-        <span className="body break-all">{name}</span>
+        <span className="body">{name}</span>
         <span className="mono text-ink-muted">
           {item.type} &middot; {formatSize(item.content.size)}
         </span>
