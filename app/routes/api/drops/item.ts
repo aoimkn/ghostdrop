@@ -9,7 +9,7 @@ export async function loader({ params, context }: Route.LoaderArgs) {
   const { accountId, tokenHash } = context.get(sessionContext);
   const index = Number(params.index);
   if (!Number.isSafeInteger(index)) return error(404, "not-found");
-  const key = await account(env, accountId).dropItemKey(tokenHash, params.id, index);
+  const key = await account(accountId).dropItemKey(tokenHash, params.id, index);
   const object = key === null ? null : await env.DROPS.get(key);
   if (!object) return error(404, "not-found");
   return new Response(object.body, {

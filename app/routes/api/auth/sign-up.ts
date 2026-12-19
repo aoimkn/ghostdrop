@@ -1,7 +1,6 @@
 import { verifyRegistrationResponse } from "@simplewebauthn/server";
 import { z } from "zod";
 
-import { cloudflareContext } from "~/app/.server/context";
 import { error, readJson } from "~/app/.server/http";
 import { deviceNameSchema, newDeviceId } from "~/app/.server/device";
 import { passphraseSchema, verifier } from "~/app/.server/passphrase-proof";
@@ -16,10 +15,9 @@ const body = z.object({
   device: z.object({ name: deviceNameSchema }),
 });
 
-export async function action({ request, context }: Route.ActionArgs) {
-  const { env } = context.get(cloudflareContext);
+export async function action({ request }: Route.ActionArgs) {
   const { credential: response, passphrase, device } = await readJson(request, body);
-  const redeemed = await redeemChallenge(env, response);
+  const redeemed = await redeemChallenge(response);
   if (redeemed?.purpose.kind !== "sign-up") return error(400, "invalid-challenge");
   const rp = relyingParty(request);
   const verification = await verifyRegistrationResponse({
@@ -32,7 +30,7 @@ export async function action({ request, context }: Route.ActionArgs) {
   if (verification?.verified !== true) return error(400, "verification-failed");
   const { credential, aaguid } = verification.registrationInfo;
   const { accountId } = redeemed.purpose;
-  const stub = account(env, accountId);
+  const stub = account(accountId);
   const proofVerifier = await verifier(passphrase.proof);
   const created = await stub.create(
     {
@@ -45,7 +43,7 @@ export async function action({ request, context }: Route.ActionArgs) {
     { params: passphrase.params, verifier: proofVerifier },
   );
   if (!created) return error(409, "account-exists");
-  const { cookie, tokenHash } = await startSession(env, accountId);
+  const { cookie, tokenHash } = await startSession(accountId);
   await stub.addDevice(tokenHash, { id: newDeviceId(), name: device.name }, proofVerifier);
   return new Response(null, { status: 204, headers: { "Set-Cookie": cookie } });
 }

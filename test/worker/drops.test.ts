@@ -309,7 +309,7 @@ describe("burning", () => {
     assert(drop !== undefined);
     expect(drop.expiresAt - drop.createdAt).toBe(24 * 60 * 60 * 1000);
     expect(Date.now() - drop.createdAt).toBeLessThan(60 * 1000);
-    const stub = env.ACCOUNT.get(env.ACCOUNT.idFromName(accountId));
+    const stub = exports.Account.get(exports.Account.idFromName(accountId));
     await runDurableObjectAlarm(stub);
     expect(await list(second)).toHaveLength(1);
     await runInDurableObject(stub, (_, state) => {
@@ -344,7 +344,7 @@ describe("burning", () => {
   it("abandons an upload that makes no progress for an hour", async () => {
     const { first, accountId } = await account();
     const { id } = await (await create(first, [10, 20])).json<{ id: string }>();
-    const stub = env.ACCOUNT.get(env.ACCOUNT.idFromName(accountId));
+    const stub = exports.Account.get(exports.Account.idFromName(accountId));
     const deadline = () =>
       runInDurableObject(
         stub,
@@ -385,7 +385,7 @@ describe("burning", () => {
   it("burns drops targeted at a device whose session expired", async () => {
     const { first, accountId, secondId } = await account();
     await send(first, [5], secondId);
-    const stub = env.ACCOUNT.get(env.ACCOUNT.idFromName(accountId));
+    const stub = exports.Account.get(exports.Account.idFromName(accountId));
     await runInDurableObject(stub, (_, state) => {
       state.storage.sql.exec(
         "UPDATE sessions SET expires_at = ? WHERE token_hash = (SELECT token_hash FROM devices WHERE id = ?)",

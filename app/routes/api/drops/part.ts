@@ -11,7 +11,7 @@ export async function action({ request, params, context }: Route.ActionArgs) {
   const index = Number(params.index);
   const part = Number(params.part);
   if (!Number.isSafeInteger(index) || !Number.isSafeInteger(part)) return error(404, "not-found");
-  const stub = account(env, accountId);
+  const stub = account(accountId);
   const target = await stub.dropUploadTarget(tokenHash, params.id, index, part);
   if (!target) return error(404, "not-found");
   if (request.headers.get("Content-Length") !== String(target.size) || !request.body) {

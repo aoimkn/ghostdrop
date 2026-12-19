@@ -1,5 +1,5 @@
 import { runInDurableObject } from "cloudflare:test";
-import { env } from "cloudflare:workers";
+import { exports } from "cloudflare:workers";
 import { assert, describe, expect, it } from "vitest";
 
 import { Client } from "./client";
@@ -20,7 +20,7 @@ async function secondDevice() {
 }
 
 function expireSessions(accountId: string, where = "1 = 1") {
-  const stub = env.ACCOUNT.get(env.ACCOUNT.idFromName(accountId));
+  const stub = exports.Account.get(exports.Account.idFromName(accountId));
   return runInDurableObject(stub, (_, state) => {
     state.storage.sql.exec(`UPDATE sessions SET expires_at = ? WHERE ${where}`, Date.now() - 1);
   });

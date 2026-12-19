@@ -1,3 +1,4 @@
+import { exports } from "cloudflare:workers";
 import {
   verifyAuthenticationResponse,
   type AuthenticationResponseJSON,
@@ -42,20 +43,15 @@ export const authenticationResponse = z.looseObject({
   clientExtensionResults: z.looseObject({}),
 }) satisfies z.ZodType<AuthenticationResponseJSON>;
 
-export async function issueChallenge(
-  env: Env,
-  challenge: string,
-  purpose: ChallengePurpose,
-): Promise<void> {
-  await env.CHALLENGE.get(env.CHALLENGE.idFromName(challenge)).issue(purpose);
+export async function issueChallenge(challenge: string, purpose: ChallengePurpose): Promise<void> {
+  await exports.Challenge.get(exports.Challenge.idFromName(challenge)).issue(purpose);
 }
 
 // The challenge is read from the unverified client data only to find its record;
 // verification still checks it against the redeemed value.
-export async function redeemChallenge(
-  env: Env,
-  response: { response: { clientDataJSON: string } },
-): Promise<{ challenge: string; purpose: ChallengePurpose } | null> {
+export async function redeemChallenge(response: {
+  response: { clientDataJSON: string };
+}): Promise<{ challenge: string; purpose: ChallengePurpose } | null> {
   let challenge: string;
   try {
     challenge = decodeClientDataJSON(response.response.clientDataJSON).challenge;
@@ -63,7 +59,7 @@ export async function redeemChallenge(
     return null;
   }
   if (!isoBase64URL.isBase64URL(challenge)) return null;
-  const purpose = await env.CHALLENGE.get(env.CHALLENGE.idFromName(challenge)).redeem();
+  const purpose = await exports.Challenge.get(exports.Challenge.idFromName(challenge)).redeem();
   return purpose ? { challenge, purpose } : null;
 }
 
@@ -72,13 +68,12 @@ export function newAccountId(): string {
 }
 
 export async function verifyAssertion(
-  env: Env,
   request: Request,
   accountId: string,
   response: AuthenticationResponseJSON,
   challenge: string,
 ): Promise<boolean> {
-  const stub = account(env, accountId);
+  const stub = account(accountId);
   const passkey = await stub.getPasskey(response.id);
   if (!passkey) return false;
   const rp = relyingParty(request);

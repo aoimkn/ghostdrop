@@ -43,7 +43,10 @@ function stream(bytes: Uint8Array, chunk = 10_000): ReadableStream<Uint8Array> {
   let offset = 0;
   return new ReadableStream({
     pull(controller) {
-      if (offset >= bytes.length) return controller.close();
+      if (offset >= bytes.length) {
+        controller.close();
+        return;
+      }
       controller.enqueue(bytes.slice(offset, offset + chunk));
       offset += chunk;
     },

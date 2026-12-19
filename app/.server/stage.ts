@@ -1,23 +1,15 @@
-import { type MiddlewareFunction, redirect, type RouterContextProvider } from "react-router";
+import { type MiddlewareFunction, redirect } from "react-router";
 
 import { type Stage, STAGE_HOME } from "~/app/lib/stage";
 
-import { cloudflareContext } from "./context";
 import { account, readSession } from "./session";
 
 // The server sees only the session, so "ready" here can still turn out locked in a browser whose
 // passphrase key is gone.
-async function serverStage({
-  context,
-  request,
-}: {
-  context: Readonly<RouterContextProvider>;
-  request: Request;
-}): Promise<Stage> {
-  const { env } = context.get(cloudflareContext);
-  const session = await readSession(env, request);
+async function serverStage({ request }: { request: Request }): Promise<Stage> {
+  const session = await readSession(request);
   if (session === null) return "signed-out";
-  const device = await account(env, session.accountId).currentDevice(session.tokenHash);
+  const device = await account(session.accountId).currentDevice(session.tokenHash);
   if (device === null) return "no-device";
   return device.locked ? "locked" : "ready";
 }

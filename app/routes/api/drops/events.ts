@@ -1,4 +1,3 @@
-import { cloudflareContext } from "~/app/.server/context";
 import { error, isSameOrigin } from "~/app/.server/http";
 import { account, sessionContext } from "~/app/.server/session";
 
@@ -9,9 +8,8 @@ import type { Route } from "./+types/events";
 export async function loader({ request, context }: Route.LoaderArgs) {
   if (request.headers.get("Upgrade") !== "websocket") return error(426, "upgrade-required");
   if (!isSameOrigin(request)) return error(403, "cross-origin");
-  const { env } = context.get(cloudflareContext);
   const { accountId, tokenHash } = context.get(sessionContext);
-  const stub = account(env, accountId);
+  const stub = account(accountId);
   const deviceId = await stub.deviceIdFor(tokenHash);
   if (deviceId === null) return error(403, "no-device");
   const upgraded = await stub.fetch("https://account/events", {

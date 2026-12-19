@@ -1,6 +1,5 @@
 import { z } from "zod";
 
-import { cloudflareContext } from "~/app/.server/context";
 import { error, readJson } from "~/app/.server/http";
 import { deviceNameSchema } from "~/app/.server/device";
 import { account, clearedSessionCookie, sessionContext } from "~/app/.server/session";
@@ -10,9 +9,8 @@ import type { Route } from "./+types/device";
 const body = z.object({ name: deviceNameSchema });
 
 export async function action({ request, params, context }: Route.ActionArgs) {
-  const { env } = context.get(cloudflareContext);
   const { accountId, tokenHash } = context.get(sessionContext);
-  const stub = account(env, accountId);
+  const stub = account(accountId);
   if (request.method === "PATCH") {
     const { name } = await readJson(request, body);
     const result = await stub.renameDevice(params.id, name);

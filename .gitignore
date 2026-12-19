@@ -6,8 +6,7 @@
 /build/
 
 # Cloudflare
-.wrangler
-worker-configuration.d.ts
+.cloudflare
 
 # Paraglide
 /app/paraglide/

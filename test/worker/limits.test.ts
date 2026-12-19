@@ -1,5 +1,5 @@
 import { runInDurableObject } from "cloudflare:test";
-import { env } from "cloudflare:workers";
+import { env, exports } from "cloudflare:workers";
 import { describe, expect, it } from "vitest";
 
 import { Client } from "./client";
@@ -60,7 +60,7 @@ describe("wrong passphrase entries", () => {
     expect(unlock.status).toBe(429);
     expect(await unlock.json()).toEqual({ error: "too-many-attempts" });
 
-    const stub = env.ACCOUNT.get(env.ACCOUNT.idFromName(accountId));
+    const stub = exports.Account.get(exports.Account.idFromName(accountId));
     await runInDurableObject(stub, (_, state) => {
       state.storage.sql.exec(
         "UPDATE passphrase_failures SET at = ? WHERE at = (SELECT MIN(at) FROM passphrase_failures)",

@@ -13,9 +13,8 @@ const body = z.object({
 });
 
 export async function loader({ context }: Route.LoaderArgs) {
-  const { env } = context.get(cloudflareContext);
   const { accountId, tokenHash } = context.get(sessionContext);
-  const drops = await account(env, accountId).listDrops(tokenHash);
+  const drops = await account(accountId).listDrops(tokenHash);
   if (!drops) return error(403, "no-device");
   return Response.json(
     drops.map((drop) => ({
@@ -33,7 +32,7 @@ export async function action({ request, context }: Route.ActionArgs) {
   if (!(await env.DROP_LIMITER.limit({ key: accountId })).success) {
     return error(429, "rate-limited");
   }
-  const result = await account(env, accountId).createDrop(
+  const result = await account(accountId).createDrop(
     tokenHash,
     target,
     items.map(({ size }) => size),

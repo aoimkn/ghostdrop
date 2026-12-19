@@ -6,7 +6,7 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   plugins: [
     paraglideVitePlugin({ project: "./project.inlang" }),
-    cloudflareTest({ wrangler: { configPath: "./wrangler.jsonc" } }),
+    cloudflareTest({ config: true }),
     reactRouter(),
   ],
   resolve: { tsconfigPaths: true },

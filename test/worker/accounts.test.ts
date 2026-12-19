@@ -3,7 +3,7 @@ import type {
   PublicKeyCredentialRequestOptionsJSON,
 } from "@simplewebauthn/server";
 import { runInDurableObject } from "cloudflare:test";
-import { env } from "cloudflare:workers";
+import { exports } from "cloudflare:workers";
 import { assert, describe, expect, it } from "vitest";
 
 import { SoftwareAuthenticator } from "./authenticator";
@@ -176,7 +176,7 @@ describe("session", () => {
 
   it("ends when it expires", async () => {
     const { client, accountId } = await signUp();
-    const stub = env.ACCOUNT.get(env.ACCOUNT.idFromName(accountId));
+    const stub = exports.Account.get(exports.Account.idFromName(accountId));
     await runInDurableObject(stub, (_, state) => {
       state.storage.sql.exec("UPDATE sessions SET expires_at = ?", Date.now() - 1);
     });
