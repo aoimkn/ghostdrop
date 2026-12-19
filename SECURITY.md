@@ -7,7 +7,7 @@ Please report vulnerabilities privately through [Report a vulnerability](https:/
 ## Scope
 
 - This repository
-- The deployment at https://ghostdrop.fukaiao.workers.dev
+- The deployment at https://ghostdrop.fukaiao.xyz
 
 ## Out of scope
 

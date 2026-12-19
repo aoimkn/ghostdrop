@@ -8,6 +8,10 @@ export default defineConfig({
     name: "ghostdrop",
     compatibilityDate: "2026-11-03",
     entrypoint,
+    domains: ["ghostdrop.fukaiao.xyz"],
+    // Passkeys are bound to the hostname, so the app is served from this hostname only.
+    workersDev: false,
+    previewUrls: false,
     observability: {
       enabled: true,
       // Invocation logs record every visitor's IP address and user agent; keep only what the code logs.
