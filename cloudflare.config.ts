@@ -8,7 +8,11 @@ export default defineConfig({
     name: "ghostdrop",
     compatibilityDate: "2026-11-03",
     entrypoint,
-    observability: { enabled: true },
+    observability: {
+      enabled: true,
+      // Invocation logs record every visitor's IP address and user agent; keep only what the code logs.
+      logs: { invocationLogs: false },
+    },
     env: {
       DROPS: bindings.r2({ name: "ghostdrop-drops" }),
       AUTH_LIMITER: bindings.rateLimit({ namespace: "1001", simple: { limit: 10, period: 60 } }),
