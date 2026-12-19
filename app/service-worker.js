@@ -1,17 +1,13 @@
 const CACHE = "ghostdrop-__VERSION__";
 const OFFLINE = "/offline";
 
-// The offline screen is kept without its scripts: it is shown in place of whatever page failed
-// to load, so hydrating it would run that page's code with no network.
 async function cacheOfflineScreen() {
   const cache = await caches.open(CACHE);
   const response = await fetch(OFFLINE, { cache: "no-store" });
-  const html = (await response.text())
-    .replaceAll(/<script\b[\s\S]*?<\/script>/g, "")
-    .replaceAll(/<link rel="modulepreload"[^>]*>/g, "");
+  const html = await response.clone().text();
   const styles = [...html.matchAll(/href="(\/assets\/[^"]+\.css)"/g)].map((match) => match[1]);
   await cache.addAll(styles);
-  await cache.put(OFFLINE, new Response(html, { headers: { "Content-Type": "text/html" } }));
+  await cache.put(OFFLINE, response);
 }
 
 globalThis.addEventListener("install", (event) => {

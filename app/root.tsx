@@ -7,6 +7,7 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
+  useMatches,
 } from "react-router";
 
 import { m } from "./paraglide/messages";
@@ -45,7 +46,14 @@ export const links: LinksFunction = () => [
   { rel: "manifest", href: "/manifest.webmanifest" },
 ];
 
+function withoutScripts(handle: unknown): boolean {
+  return (
+    typeof handle === "object" && handle !== null && "scripts" in handle && handle.scripts === false
+  );
+}
+
 export function Layout({ children }: { children: React.ReactNode }) {
+  const scripts = !useMatches().some(({ handle }) => withoutScripts(handle));
   return (
     <html lang={getLocale()}>
       <head>
@@ -58,8 +66,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         {children}
-        <ScrollRestoration />
-        <Scripts />
+        {scripts && (
+          <>
+            <ScrollRestoration />
+            <Scripts />
+          </>
+        )}
       </body>
     </html>
   );
