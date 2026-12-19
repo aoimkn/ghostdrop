@@ -3,10 +3,9 @@
 
 # React Router
 /.react-router/
-/build/
 
 # Cloudflare
-.cloudflare
+/.cloudflare/
 
 # Paraglide
 /app/paraglide/
@@ -15,4 +14,3 @@
 # Playwright
 /test/browser/.generated/
 /test-results/
-/playwright-report/
