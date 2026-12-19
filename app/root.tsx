@@ -7,22 +7,16 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
-  type MiddlewareFunction,
 } from "react-router";
 
 import { m } from "./paraglide/messages";
 import { getLocale } from "./paraglide/runtime";
-import { paraglideMiddleware } from "./paraglide/server";
 import { ErrorScreen } from "./ui/error-screen";
 import { Logo } from "./ui/logo";
 import { registerServiceWorker, useUpdateOnNavigation } from "./ui/update";
 import "./app.css";
 
 import type { Route } from "./+types/root";
-
-export const middleware: MiddlewareFunction<Response>[] = [
-  ({ request }, next) => paraglideMiddleware(request, () => next()),
-];
 
 export function loader({ request }: Route.LoaderArgs) {
   return { origin: new URL(request.url).origin };

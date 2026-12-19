@@ -25,11 +25,8 @@ function contentSecurityPolicy(nonce: string): string {
   ].join("; ");
 }
 
-function setSecurityHeaders(headers: Headers, nonce: string) {
-  // Vite's dev server injects inline styles and scripts that carry no nonce.
-  if (import.meta.env.PROD) {
-    headers.set("Content-Security-Policy", contentSecurityPolicy(nonce));
-  }
+function setSecurityHeaders(headers: Headers, nonce: string | undefined) {
+  if (nonce !== undefined) headers.set("Content-Security-Policy", contentSecurityPolicy(nonce));
   headers.set("X-Content-Type-Options", "nosniff");
   headers.set("Referrer-Policy", "no-referrer");
 }
@@ -41,7 +38,10 @@ export default async function handleRequest(
   routerContext: EntryContext,
   _loadContext: RouterContextProvider,
 ) {
-  const nonce = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16))));
+  // Vite's dev server injects inline styles and scripts that carry no nonce, so dev sends no policy.
+  const nonce = import.meta.env.PROD
+    ? btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16))))
+    : undefined;
   setSecurityHeaders(responseHeaders, nonce);
 
   if (request.method.toUpperCase() === "HEAD") {
