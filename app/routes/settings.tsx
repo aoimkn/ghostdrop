@@ -16,6 +16,8 @@ import { onlyAt } from "~/app/.server/stage";
 import { ApiError } from "~/app/lib/api.client";
 import { isValidDeviceName, MAX_DEVICE_NAME_LENGTH } from "~/app/lib/device-name";
 import { listDrops } from "~/app/lib/drops.client";
+import { LANGUAGE_NAMES } from "~/app/lib/locale";
+import { STAGE_HOME } from "~/app/lib/stage";
 import { requireReady } from "~/app/ui/gate.client";
 import { m } from "~/app/paraglide/messages";
 import { getLocale, locales, setLocale } from "~/app/paraglide/runtime";
@@ -36,8 +38,6 @@ import type { Route } from "./+types/settings";
 const SECTION = "flex flex-col gap-2 md:gap-4 md:rounded-lg md:bg-surface-raised md:p-6";
 const LIST = "rounded-md bg-surface-raised md:-mx-4 md:bg-transparent";
 const ACTION = "gd-button gd-button--secondary label min-h-11 md:self-start";
-
-const LANGUAGE_NAMES: Record<string, string> = { ja: "日本語", en: "English" };
 
 export const middleware: Route.MiddlewareFunction[] = [onlyAt("ready")];
 
@@ -107,7 +107,7 @@ export default function Settings({ loaderData }: Route.ComponentProps) {
           <AppHeader deviceName={loaderData.deviceName} />
         </div>
         <div className="mx-auto flex min-h-dvh w-full max-w-110 flex-col gap-6 px-4 pt-4 pb-6 md:min-h-0 md:max-w-160 md:p-0">
-          <BackHeader to="/">
+          <BackHeader to={STAGE_HOME.ready}>
             <h1 className="title m-0">{m.account_settings()}</h1>
           </BackHeader>
           {alert !== null && <Alert tone="danger">{alert}</Alert>}
@@ -177,7 +177,7 @@ export default function Settings({ loaderData }: Route.ComponentProps) {
                       checked={candidate === locale}
                       onChange={() => void setLocale(candidate)}
                     />
-                    <span lang={candidate}>{LANGUAGE_NAMES[candidate] ?? candidate}</span>
+                    <span lang={candidate}>{LANGUAGE_NAMES[candidate]}</span>
                   </label>
                 ))}
               </div>

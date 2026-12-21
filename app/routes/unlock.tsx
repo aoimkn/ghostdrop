@@ -4,6 +4,7 @@ import { useNavigate } from "react-router";
 import { onlyAt } from "~/app/.server/stage";
 import { unlockDevice } from "~/app/lib/account.client";
 import { ApiError } from "~/app/lib/api.client";
+import { STAGE_HOME } from "~/app/lib/stage";
 import { requireStage } from "~/app/ui/gate.client";
 import { m } from "~/app/paraglide/messages";
 import { Alert } from "~/app/ui/alert";
@@ -38,7 +39,7 @@ export default function Unlock({ loaderData }: Route.ComponentProps) {
     setPassphraseError(null);
     try {
       await unlockDevice(passphrase);
-      await navigate("/");
+      await navigate(STAGE_HOME.ready);
     } catch (caught) {
       if (caught instanceof ApiError && caught.code === "wrong-passphrase") {
         setPassphraseError(errorMessage(caught));

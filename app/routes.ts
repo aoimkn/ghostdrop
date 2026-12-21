@@ -1,7 +1,11 @@
 import { type RouteConfig, index, layout, prefix, route } from "@react-router/dev/routes";
 
 export default [
-  index("routes/home.tsx"),
+  index("routes/landing.tsx"),
+  route("ja", "routes/landing.tsx", { id: "routes/landing-ja" }),
+  route("home", "routes/home.tsx"),
+  route("sitemap.xml", "routes/sitemap.ts"),
+  route("llms.txt", "routes/llms.ts"),
   route("sign-in", "routes/sign-in.tsx"),
   route("sign-up", "routes/sign-up.tsx"),
   route("add-device", "routes/add-device.tsx"),

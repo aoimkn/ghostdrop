@@ -2,7 +2,7 @@
   "id": "/",
   "name": "ghostdrop",
   "short_name": "ghostdrop",
-  "start_url": "/",
+  "start_url": "/home",
   "scope": "/",
   "display": "standalone",
   "background_color": "#1a1b26",

@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 
+import { STAGE_HOME } from "~/app/lib/stage";
 import { m } from "~/app/paraglide/messages";
 import { Logo } from "~/app/ui/logo";
 import { Column } from "~/app/ui/page";
@@ -16,7 +17,11 @@ export function ErrorScreen({ notFound = false }: { notFound?: boolean }) {
           {!notFound && <p className="body m-0 text-ink-muted">{m.error_unknown_body()}</p>}
         </div>
       </div>
-      <Link to="/" reloadDocument className="gd-button gd-button--primary label min-h-12">
+      <Link
+        to={STAGE_HOME.ready}
+        reloadDocument
+        className="gd-button gd-button--primary label min-h-12"
+      >
         {m.common_go_home()}
       </Link>
     </Column>

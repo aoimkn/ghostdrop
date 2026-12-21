@@ -50,5 +50,5 @@ test("a share that reaches the server is dropped unread", async ({ page }) => {
     maxRedirects: 0,
   });
   expect(response.status()).toBe(303);
-  expect(response.headers().location).toBe("/");
+  expect(response.headers().location).toBe("/home");
 });

@@ -71,7 +71,7 @@ async function receiveShare(request) {
     .getAll("files")
     .filter(/** @returns {value is File} */ (value) => value instanceof File && value.name !== "");
   await keepShared({ text: joined, files });
-  return Response.redirect("/", 303);
+  return Response.redirect("/home", 303);
 }
 
 /** @param {Request} request */

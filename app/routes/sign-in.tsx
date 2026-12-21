@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router";
 
 import { onlyAt } from "~/app/.server/stage";
 import { signIn } from "~/app/lib/account.client";
+import { STAGE_HOME } from "~/app/lib/stage";
 import { m } from "~/app/paraglide/messages";
 import { Alert } from "~/app/ui/alert";
 import { errorMessage, isCancelledByUser } from "~/app/ui/error-message";
@@ -23,7 +24,7 @@ export default function SignIn() {
     setError(null);
     try {
       await signIn();
-      await navigate("/");
+      await navigate(STAGE_HOME.ready);
     } catch (caught) {
       if (!isCancelledByUser(caught)) setError(errorMessage(caught));
     } finally {

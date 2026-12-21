@@ -6,6 +6,7 @@ import { listDevices, replacePassphrase } from "~/app/lib/account.client";
 import { listDrops } from "~/app/lib/drops.client";
 import { requireReady } from "~/app/ui/gate.client";
 import { isLongEnough, MIN_PASSPHRASE_LENGTH } from "~/app/lib/passphrase";
+import { STAGE_HOME } from "~/app/lib/stage";
 import { m } from "~/app/paraglide/messages";
 import { Alert } from "~/app/ui/alert";
 import { Dialog } from "~/app/ui/dialog";
@@ -50,7 +51,7 @@ export default function ReplacePassphrase({ loaderData }: Route.ComponentProps) 
     setBusy(true);
     try {
       await replacePassphrase(passphrase);
-      await navigate("/");
+      await navigate(STAGE_HOME.ready);
     } catch (caught) {
       setConfirming(false);
       setAlert(errorMessage(caught));

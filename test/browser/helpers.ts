@@ -34,7 +34,7 @@ export async function untilServiceWorkerControls(page: Page) {
 }
 
 export async function signUp(page: Page, deviceName: string) {
-  await page.goto("/");
+  await page.goto("/sign-in");
   await page.getByRole("link", { name: "[account_sign_up]" }).click();
   await page.getByLabel("[passphrase_new_label]").fill(PASSPHRASE);
   await page.getByLabel("[device_name_label]").fill(deviceName);
@@ -44,7 +44,7 @@ export async function signUp(page: Page, deviceName: string) {
 
 export async function signInAs(page: Page, authenticator: Authenticator, from: Authenticator) {
   await authenticator.add(await from.credentials());
-  await page.goto("/");
+  await page.goto("/sign-in");
   await page.getByRole("button", { name: "[account_sign_in]" }).click();
   await expect(page).toHaveURL(/\/add-device$/);
 }

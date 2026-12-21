@@ -1,10 +1,13 @@
 import { createRequestHandler, RouterContextProvider } from "react-router";
 
 import { cloudflareContext } from "~/app/.server/context";
+import { defineLocaleStrategies } from "~/app/lib/locale";
 import { paraglideMiddleware } from "~/app/paraglide/server";
 
 export { Account } from "./account";
 export { Challenge } from "./challenge";
+
+defineLocaleStrategies();
 
 const requestHandler = createRequestHandler(
   () => import("virtual:react-router/server-build"),

@@ -141,8 +141,18 @@ Rationale: these three are the only types the Clipboard API requires browsers to
 - The interface is available in Japanese and English.
 - On first visit, the language follows the browser's preference, falling back to English.
 - The owner can switch the language. The choice is remembered on that device.
+- The landing page is the exception: each language has its own address, and the page shows the language of its address whatever the browser prefers. Either version links to the other.
 
-## 8. Limits
+Rationale: one address per language lets each version be found and linked on its own.
+
+## 8. Landing page
+
+- A browser that is not signed in finds a page introducing ghostdrop at the site's root. A signed-in browser goes straight to the app instead.
+- The landing page and its language versions are open to search engines and AI agents, including for training models. Pages of the app itself hold nothing for them and are not offered.
+
+Rationale: ghostdrop wants to be found and recommended. The public pages describe only the product, never an account.
+
+## 9. Limits
 
 | Limit                                    | Value                         |
 | ---------------------------------------- | ----------------------------- |

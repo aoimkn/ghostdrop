@@ -5,5 +5,5 @@ export const STAGE_HOME: Record<Stage, string> = {
   "signed-out": "/sign-in",
   "no-device": "/add-device",
   locked: "/unlock",
-  ready: "/",
+  ready: "/home",
 };

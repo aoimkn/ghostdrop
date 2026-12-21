@@ -1,0 +1,308 @@
+/* Motion on the landing page. Layout lives in Tailwind classes; only what utilities can't say is here. */
+
+/* Hero: the soul arrives on an arc, then one light source drifts around the mark. */
+
+@property --light-x {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: -8%;
+}
+@property --light-y {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: -12%;
+}
+
+.hero-mark {
+  filter: drop-shadow(0 -4px 10px color-mix(in srgb, var(--accent) 55%, transparent))
+    drop-shadow(0 0 1.5px color-mix(in srgb, var(--ink) 70%, transparent));
+  /* Two cycles of unequal length, so the light's path never settles into an obvious loop. */
+  animation:
+    light-x 10s linear 1.6s infinite alternate both,
+    light-y 6.7s linear 1.6s infinite alternate both;
+}
+
+/* Long slow drifts broken by a quick sweep. */
+@keyframes light-x {
+  0% {
+    --light-x: -8%;
+    animation-timing-function: ease-in-out;
+  }
+  10% {
+    --light-x: 8%;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1);
+  }
+  22% {
+    --light-x: 70%;
+    animation-timing-function: ease-out;
+  }
+  62% {
+    --light-x: 80%;
+    animation-timing-function: ease-in;
+  }
+  100% {
+    --light-x: 118%;
+  }
+}
+@keyframes light-y {
+  0% {
+    --light-y: -12%;
+    animation-timing-function: ease-in-out;
+  }
+  22% {
+    --light-y: -10%;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.25, 1);
+  }
+  37% {
+    --light-y: 40%;
+    animation-timing-function: ease-out;
+  }
+  100% {
+    --light-y: 55%;
+  }
+}
+
+/* The mark carries no shading of its own: both parts are lit from the one moving light. The vessel's
+   outline is a mask set where the mark is drawn. */
+.hero-vessel {
+  background: radial-gradient(
+    circle at var(--light-x) var(--light-y),
+    #fff,
+    color-mix(in srgb, var(--ink) 75%, var(--accent)) 12%,
+    var(--accent) 32%,
+    color-mix(in srgb, var(--accent) 35%, var(--surface-sunken)) 58%,
+    color-mix(in srgb, var(--accent) 14%, var(--surface-sunken)) 85%
+  );
+}
+.hero-soul {
+  background: radial-gradient(
+    circle at var(--light-x) var(--light-y),
+    #fff,
+    color-mix(in srgb, var(--signal) 70%, #fff) 14%,
+    var(--signal) 34%,
+    color-mix(in srgb, var(--signal) 30%, var(--surface-sunken)) 80%
+  );
+}
+
+/* The arc comes from moving sideways and downwards on different easings. */
+.hero-arrive-x {
+  animation: arrive-x 1.4s cubic-bezier(0.25, 0.45, 0.3, 1) 0.2s both;
+}
+.hero-arrive-y {
+  animation: arrive-y 1.4s cubic-bezier(0.55, 0.05, 0.35, 1) 0.2s both;
+}
+.hero-arrive-grow {
+  animation: arrive-grow 1.4s cubic-bezier(0.3, 0.6, 0.3, 1) 0.2s both;
+}
+@keyframes arrive-x {
+  from {
+    transform: translateX(265%);
+  }
+}
+@keyframes arrive-y {
+  from {
+    transform: translateY(-113%);
+  }
+}
+@keyframes arrive-grow {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+}
+
+/* The soul's part of the backlight comes on once it has arrived. */
+.hero-backlight-soul {
+  animation: fade-in 0.6s ease-out 1.3s both;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/*
+ * How it works: one drop, told once. The phone sends, the drop replaces the laptop's empty list,
+ * Receive is pressed, and the drop is received and gone. Percentages are moments in that story.
+ */
+
+.demo {
+  --demo: 8s 0.4s 1 both;
+}
+.demo:not([data-playing]) * {
+  animation-play-state: paused;
+}
+
+.demo-send-bar {
+  animation: demo-send var(--demo) linear;
+}
+@keyframes demo-send {
+  0%,
+  4% {
+    width: 0;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.6, 1);
+  }
+  28%,
+  100% {
+    width: 100%;
+  }
+}
+
+.demo-sending {
+  animation: demo-sending var(--demo) ease-out;
+}
+@keyframes demo-sending {
+  29% {
+    opacity: 1;
+  }
+  35%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.demo-empty {
+  animation: demo-empty var(--demo) ease-out;
+}
+@keyframes demo-empty {
+  27% {
+    opacity: 1;
+  }
+  30%,
+  90% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+}
+
+.demo-drop {
+  animation: demo-drop var(--demo) ease-out;
+}
+@keyframes demo-drop {
+  0%,
+  30% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  36% {
+    opacity: 1;
+    transform: none;
+  }
+  84% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.demo-new {
+  animation: demo-new var(--demo);
+}
+@keyframes demo-new {
+  53% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* No pointer: the button itself dips and brightens to show it was pressed. */
+.demo-receive {
+  animation: demo-receive var(--demo);
+}
+@keyframes demo-receive {
+  46% {
+    transform: none;
+  }
+  49% {
+    transform: scale(0.93);
+    filter: brightness(1.25);
+    animation-timing-function: cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  52% {
+    transform: none;
+    filter: none;
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.demo-receive-slot {
+  animation: demo-receive-slot var(--demo) cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes demo-receive-slot {
+  53% {
+    grid-template-rows: 1fr;
+  }
+  59%,
+  100% {
+    grid-template-rows: 0fr;
+  }
+}
+
+.demo-receiving {
+  animation: demo-receiving var(--demo) cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes demo-receiving {
+  0%,
+  53% {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+  59%,
+  89% {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  90% {
+    grid-template-rows: 1fr;
+    opacity: 0;
+  }
+  96%,
+  100% {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+
+.demo-receive-bar {
+  animation: demo-receive-bar var(--demo);
+}
+@keyframes demo-receive-bar {
+  0%,
+  56% {
+    width: 0;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1);
+  }
+  80%,
+  100% {
+    width: 100%;
+  }
+}
+
+/* Without motion the page shows its resting states: the mark lit from the upper left, and the drop
+   waiting to be received. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-mark,
+  .hero-mark *,
+  .hero-backlight-soul,
+  .demo * {
+    animation: none;
+  }
+  .demo-empty,
+  .demo-receiving {
+    display: none;
+  }
+}

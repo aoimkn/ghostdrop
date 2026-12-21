@@ -10,14 +10,18 @@ import {
   useMatches,
 } from "react-router";
 
+import { defineLocaleStrategies } from "./lib/locale";
 import { m } from "./paraglide/messages";
 import { getLocale } from "./paraglide/runtime";
 import { ErrorScreen } from "./ui/error-screen";
 import { Logo } from "./ui/logo";
+import { pageMeta } from "./ui/meta";
 import { registerServiceWorker, useUpdateOnNavigation } from "./ui/update";
 import "./app.css";
 
 import type { Route } from "./+types/root";
+
+defineLocaleStrategies();
 
 export function loader({ request }: Route.LoaderArgs) {
   return { origin: new URL(request.url).origin };
@@ -28,17 +32,12 @@ export function shouldRevalidate() {
   return false;
 }
 
-export const meta: Route.MetaFunction = ({ loaderData }) => [
-  { title: "ghostdrop" },
-  { name: "description", content: m.common_description() },
-  { property: "og:type", content: "website" },
-  { property: "og:title", content: "ghostdrop" },
-  { property: "og:description", content: m.common_description() },
-  { property: "og:image", content: `${loaderData?.origin ?? ""}/og.png` },
-  { property: "og:image:width", content: "1200" },
-  { property: "og:image:height", content: "630" },
-  { name: "twitter:card", content: "summary_large_image" },
-];
+export const meta: Route.MetaFunction = ({ loaderData }) =>
+  pageMeta({
+    origin: loaderData?.origin ?? "",
+    title: "ghostdrop",
+    description: m.common_description(),
+  });
 
 export const links: LinksFunction = () => [
   { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
@@ -46,14 +45,14 @@ export const links: LinksFunction = () => [
   { rel: "manifest", href: "/manifest.webmanifest" },
 ];
 
-function withoutScripts(handle: unknown): boolean {
-  return (
-    typeof handle === "object" && handle !== null && "scripts" in handle && handle.scripts === false
-  );
+function handleOption(handle: unknown, name: string): unknown {
+  return typeof handle === "object" && handle !== null ? Reflect.get(handle, name) : undefined;
 }
 
 export function Layout({ children }: { children: React.ReactNode }) {
-  const scripts = !useMatches().some(({ handle }) => withoutScripts(handle));
+  const matches = useMatches();
+  const scripts = !matches.some(({ handle }) => handleOption(handle, "scripts") === false);
+  const indexed = !matches.some(({ handle }) => handleOption(handle, "indexed") === false);
   return (
     <html lang={getLocale()}>
       <head>
@@ -61,6 +60,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1b26" />
         <meta name="theme-color" media="(prefers-color-scheme: light)" content="#eef0f7" />
+        {!indexed && <meta name="robots" content="noindex" />}
         <Meta />
         <Links />
       </head>

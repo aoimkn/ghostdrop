@@ -5,6 +5,7 @@ import { onlyAt } from "~/app/.server/stage";
 import { signUp } from "~/app/lib/account.client";
 import { isValidDeviceName, MAX_DEVICE_NAME_LENGTH } from "~/app/lib/device-name";
 import { isLongEnough, MIN_PASSPHRASE_LENGTH } from "~/app/lib/passphrase";
+import { STAGE_HOME } from "~/app/lib/stage";
 import { m } from "~/app/paraglide/messages";
 import { Alert } from "~/app/ui/alert";
 import { errorMessage, isCancelledByUser } from "~/app/ui/error-message";
@@ -28,7 +29,7 @@ export default function SignUp() {
     setError(null);
     try {
       await signUp(passphrase, name);
-      await navigate("/");
+      await navigate(STAGE_HOME.ready);
     } catch (caught) {
       if (!isCancelledByUser(caught)) setError(errorMessage(caught));
     } finally {

@@ -5,6 +5,7 @@ import { onlyAt } from "~/app/.server/stage";
 import { addDevice, signOut } from "~/app/lib/account.client";
 import { ApiError } from "~/app/lib/api.client";
 import { isValidDeviceName, MAX_DEVICE_NAME_LENGTH } from "~/app/lib/device-name";
+import { STAGE_HOME } from "~/app/lib/stage";
 import { m } from "~/app/paraglide/messages";
 import { Alert } from "~/app/ui/alert";
 import { errorMessage } from "~/app/ui/error-message";
@@ -34,10 +35,10 @@ export default function AddDevice() {
     setNameError(null);
     try {
       await addDevice(passphrase, name);
-      await navigate("/");
+      await navigate(STAGE_HOME.ready);
     } catch (caught) {
       const code = caught instanceof ApiError ? caught.code : null;
-      if (code === "already-added") await navigate("/");
+      if (code === "already-added") await navigate(STAGE_HOME.ready);
       else if (code === "wrong-passphrase") setPassphraseError(errorMessage(caught));
       else if (code === "name-taken") setNameError(errorMessage(caught));
       else {
