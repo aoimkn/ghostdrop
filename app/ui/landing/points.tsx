@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { sentenceGap } from "~/app/lib/locale";
 import { m } from "~/app/paraglide/messages";
 
 import { COLUMN, Heading, Section } from "./layout";
@@ -85,7 +86,9 @@ function Point({ title, body, icon }: (typeof POINTS)[number]) {
       </svg>
       {icon}
       <p className="body m-0 text-ink-muted">
-        <strong className="font-semibold text-ink">{title()}</strong> {body()}
+        <strong className="font-semibold text-ink">{title()}</strong>
+        {sentenceGap()}
+        {body()}
       </p>
     </article>
   );

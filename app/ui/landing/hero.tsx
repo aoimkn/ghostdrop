@@ -1,7 +1,8 @@
+import { sentenceGap } from "~/app/lib/locale";
 import { m } from "~/app/paraglide/messages";
 import { SOUL, VESSEL_PATH } from "~/app/ui/logo";
 
-import { COLUMN, GUTTER, StartButtons } from "./layout";
+import { COLUMN, GUTTER, HEADLINE_BREAKS, StartButtons } from "./layout";
 
 const VESSEL_MASK = `url("data:image/svg+xml,${encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="${VESSEL_PATH}"/></svg>`,
@@ -44,6 +45,26 @@ function Mark() {
   );
 }
 
+const FACTS = [m.landing_hero_fact_install, m.landing_hero_fact_passkey, m.landing_hero_fact_size];
+
+// Each fact stays on one line; when they don't all fit, whole facts wrap.
+function Facts() {
+  return (
+    <ul className="mono m-0 flex list-none flex-wrap justify-center gap-x-2 p-0 text-ink-muted">
+      {FACTS.map((fact, index) => (
+        <li key={index} className="whitespace-nowrap">
+          {index > 0 && (
+            <span aria-hidden className="me-2">
+              ·
+            </span>
+          )}
+          {fact()}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function Hero() {
   return (
     <section
@@ -53,11 +74,15 @@ export function Hero() {
       <div className={`flex flex-col items-center gap-[clamp(40px,6vw,64px)] ${COLUMN}`}>
         <Mark />
         <div className="flex max-w-190 flex-col items-center gap-7 text-center">
-          <h1 className="m-0 text-[clamp(32px,5.2vw,56px)] leading-[1.12] font-semibold tracking-[-0.01em]">
-            {m.landing_hero_title()} <span className="text-ink-muted">{m.landing_hero_lead()}</span>
+          <h1
+            className={`m-0 text-[clamp(32px,5.2vw,56px)] leading-[1.12] font-semibold tracking-[-0.01em] ${HEADLINE_BREAKS}`}
+          >
+            {m.landing_hero_title()}
+            {sentenceGap()}
+            <span className="text-ink-muted">{m.landing_hero_lead()}</span>
           </h1>
           <StartButtons />
-          <p className="mono m-0 text-ink-muted">{m.landing_hero_note()}</p>
+          <Facts />
         </div>
       </div>
     </section>
