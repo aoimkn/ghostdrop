@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { sentenceGap } from "~/app/lib/locale";
 import { m } from "~/app/paraglide/messages";
 
-import { COLUMN, Heading, Section } from "./layout";
+import { Section } from "./layout";
 
 function Icon({ children }: { children: ReactNode }) {
   return (
@@ -96,16 +96,11 @@ function Point({ title, body, icon }: (typeof POINTS)[number]) {
 
 export function Points() {
   return (
-    <Section>
-      <div className={`flex flex-col gap-12 ${COLUMN}`}>
-        <div className="max-w-160">
-          <Heading title={m.landing_points_title()} />
-        </div>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] border-t border-l border-border/45">
-          {POINTS.map((point) => (
-            <Point key={point.id} {...point} />
-          ))}
-        </div>
+    <Section title={m.landing_points_title()}>
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] border-t border-l border-border/45">
+        {POINTS.map((point) => (
+          <Point key={point.id} {...point} />
+        ))}
       </div>
     </Section>
   );
