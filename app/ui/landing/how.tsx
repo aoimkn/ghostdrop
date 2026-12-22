@@ -1,3 +1,4 @@
+import { CheckIcon } from "@phosphor-icons/react/dist/csr/Check";
 import { useEffect, useRef, useState } from "react";
 
 import { m } from "~/app/paraglide/messages";
@@ -5,8 +6,10 @@ import { Logo } from "~/app/ui/logo";
 
 import { COLUMN, Heading, Section } from "./layout";
 
-const FILE = "IMG_2041.HEIC";
-const SIZE = "3.1 MiB";
+// A screenshot, the kind of thing that ends up on the other device's clipboard.
+const FILE = "IMG_2041.PNG";
+const SIZE = "1.8 MiB";
+const SCREENSHOT = "bg-[linear-gradient(150deg,#2f3b66,#7aa2f7_45%,#bb9af7_75%,#1f2335)]";
 const HARDWARE = "border border-border/55 bg-[#0c0d13]";
 const SHADOW = "shadow-[0_32px_80px_color-mix(in_srgb,var(--surface-sunken)_85%,transparent)]";
 
@@ -20,15 +23,17 @@ function DemoBar({ fill }: { fill: string }) {
   );
 }
 
+// On narrow screens the laptop takes the full width and the phone, drawn smaller, stands in front of
+// its lower left corner, nearer the viewer, the way the two would sit on a desk.
 function Phone() {
   return (
     <div
-      className={`relative z-1 -mb-2.5 w-50 flex-none rounded-[46px] p-2.5 sm:mr-[-16px] sm:mb-0 sm:w-65 ${HARDWARE} ${SHADOW}`}
+      className={`relative z-1 mr-[-16px] w-65 flex-none rounded-[46px] p-2.5 max-sm:order-1 max-sm:mt-[-300px] max-sm:ml-[4%] max-sm:[zoom:0.34] ${HARDWARE} ${SHADOW}`}
     >
-      <div className="relative flex h-75 flex-col gap-4 overflow-hidden rounded-[36px] bg-surface px-3 pt-11 pb-3 sm:h-125 sm:px-4.5 sm:pt-13 sm:pb-4.5">
+      <div className="relative flex h-125 flex-col gap-4 overflow-hidden rounded-[36px] bg-surface px-4.5 pt-13 pb-4.5">
         <span className="absolute top-3 left-1/2 h-6 w-21 -translate-x-1/2 rounded-xl bg-[#0c0d13]" />
         <span className="demo-sending label text-ink-muted">{m.drop_send_in_progress()}</span>
-        <div className="aspect-4/3 rounded-md bg-[linear-gradient(150deg,#2f3b66,#7aa2f7_45%,#bb9af7_75%,#1f2335)]" />
+        <div className={`aspect-3/4 rounded-md ${SCREENSHOT}`} />
         <div className="flex flex-col gap-2">
           <div className="mono flex justify-between gap-2 whitespace-nowrap text-ink-muted">
             <span className="truncate text-ink">{FILE}</span>
@@ -52,7 +57,14 @@ function ArrivingDrop() {
           <span>iPhone</span>
           <span className="gd-drop__arrow">&rarr;</span>
           <span>MacBook Air</span>
-          <span className="demo-new gd-badge gd-badge--signal caption">{m.drop_new()}</span>
+          <span className="grid justify-items-start">
+            <span className="demo-new gd-badge gd-badge--signal caption col-start-1 row-start-1">
+              {m.drop_new()}
+            </span>
+            <span className="demo-received-badge gd-badge gd-badge--signal caption col-start-1 row-start-1">
+              {m.drop_received()}
+            </span>
+          </span>
         </div>
         <div className="gd-drop__meta mono">
           {FILE} · {SIZE}
@@ -78,15 +90,34 @@ function ArrivingDrop() {
           </div>
         </div>
       </div>
+      {/* Takes the progress's place once received: the image, ready to go to the clipboard. */}
+      <div className="demo-received -mt-4 grid basis-full">
+        <div className="min-h-0 overflow-hidden">
+          <div className="flex items-end gap-4 pt-4">
+            <div className="flex h-24 flex-1 justify-center rounded-sm bg-ink/10 py-2">
+              <div className={`aspect-3/4 h-full rounded-xs ${SCREENSHOT}`} />
+            </div>
+            <span className="grid justify-items-end">
+              <span className="demo-copy gd-button gd-button--primary label col-start-1 row-start-1">
+                {m.drop_copy_to_clipboard()}
+              </span>
+              <span className="demo-copied gd-button gd-button--secondary label col-start-1 row-start-1">
+                <CheckIcon size={20} aria-hidden />
+                {m.drop_copied()}
+              </span>
+            </span>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
 
 function Laptop() {
   return (
-    <div className="relative flex min-w-0 flex-[0_1_640px] basis-full flex-col items-center px-[7%] sm:basis-auto sm:px-0">
+    <div className="relative flex min-w-0 flex-[0_1_640px] flex-col items-center max-sm:w-full max-sm:flex-none max-sm:px-[3%]">
       <div className={`w-full rounded-t-[18px] border-b-0 px-3 pt-3 pb-4.5 ${HARDWARE} ${SHADOW}`}>
-        <div className="flex flex-col gap-4 overflow-hidden rounded-sm bg-surface p-3.5 sm:aspect-16/10 sm:px-5.5 sm:py-4.5">
+        <div className="flex aspect-16/10 flex-col gap-4 overflow-hidden rounded-sm bg-surface px-5.5 py-4.5 max-sm:[zoom:0.49]">
           <div className="flex items-center justify-between">
             <Logo className="label text-[15px]" />
             <span className="caption text-ink-muted">MacBook Air</span>
@@ -102,7 +133,7 @@ function Laptop() {
           </div>
         </div>
       </div>
-      <div className="relative h-3.5 w-[116%] rounded-b-[14px] border border-t-0 border-border/45 bg-linear-to-b from-[#3b4261] to-[#1f2335]">
+      <div className="relative h-3.5 w-[116%] rounded-b-[14px] max-sm:w-[106%] border border-t-0 border-border/45 bg-linear-to-b from-[#3b4261] to-[#1f2335]">
         <span className="absolute top-0 left-1/2 h-1.25 w-[18%] -translate-x-1/2 rounded-b-md bg-[#16161e]" />
       </div>
     </div>
@@ -134,7 +165,7 @@ function Demo() {
     <figure
       ref={ref}
       data-playing={playing || undefined}
-      className="demo relative m-0 flex flex-wrap items-center justify-center py-[clamp(16px,4vw,48px)]"
+      className="demo relative m-0 flex flex-col items-start py-[clamp(16px,4vw,48px)] sm:flex-row sm:items-center sm:justify-center"
     >
       <div
         aria-hidden

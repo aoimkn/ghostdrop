@@ -126,7 +126,8 @@
 
 /*
  * How it works: one drop, told once. The phone sends, the drop replaces the laptop's empty list,
- * Receive is pressed, and the drop is received and gone. Percentages are moments in that story.
+ * Receive is pressed, and the received image is copied to the clipboard. Percentages are moments
+ * in that story.
  */
 
 .demo {
@@ -172,11 +173,8 @@
     opacity: 1;
   }
   30%,
-  90% {
+  100% {
     opacity: 0;
-  }
-  96% {
-    opacity: 1;
   }
 }
 
@@ -189,16 +187,10 @@
     opacity: 0;
     transform: translateY(3px);
   }
-  36% {
+  36%,
+  100% {
     opacity: 1;
     transform: none;
-  }
-  84% {
-    opacity: 1;
-  }
-  90%,
-  100% {
-    opacity: 0;
   }
 }
 
@@ -262,15 +254,15 @@
     opacity: 0;
   }
   59%,
-  89% {
+  71% {
     grid-template-rows: 1fr;
     opacity: 1;
   }
-  90% {
+  72% {
     grid-template-rows: 1fr;
     opacity: 0;
   }
-  96%,
+  76%,
   100% {
     grid-template-rows: 0fr;
     opacity: 0;
@@ -286,9 +278,77 @@
     width: 0;
     animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1);
   }
-  80%,
+  70%,
   100% {
     width: 100%;
+  }
+}
+
+.demo-received {
+  animation: demo-received var(--demo) cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes demo-received {
+  0%,
+  72% {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+  78%,
+  100% {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+
+.demo-received-badge {
+  animation: demo-received-badge var(--demo) ease-out;
+}
+@keyframes demo-received-badge {
+  0%,
+  72% {
+    opacity: 0;
+  }
+  75%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Pressed like Receive, then it says the image is on the clipboard. */
+.demo-copy {
+  animation: demo-copy var(--demo);
+}
+@keyframes demo-copy {
+  85% {
+    transform: none;
+  }
+  88% {
+    transform: scale(0.93);
+    filter: brightness(1.25);
+    animation-timing-function: cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  91% {
+    transform: none;
+    filter: none;
+    opacity: 1;
+  }
+  92%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.demo-copied {
+  animation: demo-copied var(--demo) ease-out;
+}
+@keyframes demo-copied {
+  0%,
+  91% {
+    opacity: 0;
+  }
+  94%,
+  100% {
+    opacity: 1;
   }
 }
 
@@ -302,7 +362,10 @@
     animation: none;
   }
   .demo-empty,
-  .demo-receiving {
+  .demo-receiving,
+  .demo-received,
+  .demo-received-badge,
+  .demo-copied {
     display: none;
   }
 }
