@@ -43,10 +43,10 @@ export function Faq() {
         <Heading title={m.landing_faq_title()} />
         <div className="border-t border-border/45">
           {FAQ_ENTRIES.map(({ question, answer }, index) => (
-            <details key={index} open={index === 0} className="border-b border-border/45 py-5">
-              <summary className="title cursor-pointer text-[17px]">{question()}</summary>
+            <div key={index} className="border-b border-border/45 py-5">
+              <h3 className="title m-0 text-[17px]">{question()}</h3>
               <p className="body mt-3 mb-0 text-ink-muted">{answer()}</p>
-            </details>
+            </div>
           ))}
         </div>
       </div>

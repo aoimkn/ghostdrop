@@ -2,13 +2,11 @@ import { onlyAt } from "~/app/.server/stage";
 import { landingUrl } from "~/app/lib/locale";
 import { m } from "~/app/paraglide/messages";
 import { getLocale } from "~/app/paraglide/runtime";
-import { Closing } from "~/app/ui/landing/closing";
 import { Faq, faqSchema } from "~/app/ui/landing/faq";
 import { Footer } from "~/app/ui/landing/footer";
 import { Header } from "~/app/ui/landing/header";
 import { Hero } from "~/app/ui/landing/hero";
 import { How } from "~/app/ui/landing/how";
-import { Platforms } from "~/app/ui/landing/platforms";
 import { Points } from "~/app/ui/landing/points";
 import { languageVersions, pageMeta } from "~/app/ui/meta";
 import "~/app/styles/landing.css";
@@ -36,9 +34,7 @@ export default function Landing() {
         <Hero />
         <How />
         <Points />
-        <Platforms />
         <Faq />
-        <Closing />
       </main>
       <Footer />
     </div>

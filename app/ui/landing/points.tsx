@@ -99,7 +99,7 @@ export function Points() {
     <Section>
       <div className={`flex flex-col gap-12 ${COLUMN}`}>
         <div className="max-w-160">
-          <Heading title={m.landing_points_title()} lead={m.landing_points_lead()} />
+          <Heading title={m.landing_points_title()} />
         </div>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] border-t border-l border-border/45">
           {POINTS.map((point) => (
