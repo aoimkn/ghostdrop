@@ -45,7 +45,11 @@ function Mark() {
   );
 }
 
-const FACTS = [m.landing_hero_fact_install, m.landing_hero_fact_passkey, m.landing_hero_fact_size];
+export const FACTS = [
+  m.landing_hero_fact_install,
+  m.landing_hero_fact_passkey,
+  m.landing_hero_fact_size,
+];
 
 // Each fact stays on one line; when they don't all fit, whole facts wrap.
 function Facts() {

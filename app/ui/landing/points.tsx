@@ -21,7 +21,7 @@ function Icon({ children }: { children: ReactNode }) {
   );
 }
 
-const POINTS = [
+export const POINTS = [
   {
     id: "encrypted",
     title: m.landing_point_encrypted_title,
