@@ -13,6 +13,8 @@ import "~/app/styles/landing.css";
 
 import type { Route } from "./+types/landing";
 
+export const handle = { indexed: true };
+
 // Anyone signed in has somewhere to be; the landing page is for those who aren't yet.
 export const middleware: Route.MiddlewareFunction[] = [onlyAt("signed-out")];
 

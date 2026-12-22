@@ -52,7 +52,9 @@ function handleOption(handle: unknown, name: string): unknown {
 export function Layout({ children }: { children: React.ReactNode }) {
   const matches = useMatches();
   const scripts = !matches.some(({ handle }) => handleOption(handle, "scripts") === false);
-  const indexed = !matches.some(({ handle }) => handleOption(handle, "indexed") === false);
+  // Search engines are kept out unless a page's route lets them in, so a new page can't be indexed
+  // by being forgotten.
+  const indexed = matches.some(({ handle }) => handleOption(handle, "indexed") === true);
   return (
     <html lang={getLocale()}>
       <head>

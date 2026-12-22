@@ -17,6 +17,13 @@ test("each language's landing page is its own indexable page", async ({ page }) 
   }
 });
 
+test("pages of the app stay out of search results", async ({ page }) => {
+  for (const path of ["/sign-in", "/sign-up", "/no-such-page"]) {
+    await page.goto(path);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+  }
+});
+
 test("a signed-in browser skips the landing page", async ({ browser }) => {
   const { page } = await open(browser, PHONE);
   await signUp(page, "iPhone");
