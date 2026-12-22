@@ -1,6 +1,8 @@
 import { Link } from "react-router";
 
+import { LANDING_PATHS } from "~/app/lib/locale";
 import { m } from "~/app/paraglide/messages";
+import { getLocale } from "~/app/paraglide/runtime";
 import { Logo } from "~/app/ui/logo";
 
 import { COLUMN, GUTTER } from "./layout";
@@ -17,9 +19,9 @@ export function Header() {
   return (
     <header className="sticky top-0 z-10 border-b border-border/35 bg-surface-sunken/85 backdrop-blur">
       <div className={`flex min-h-16 items-center justify-between gap-4 py-3 ${COLUMN} ${GUTTER}`}>
-        <a href="#top" className="no-underline">
+        <Link to={LANDING_PATHS[getLocale()]} className="no-underline">
           <Logo />
-        </a>
+        </Link>
         <nav aria-label={m.landing_nav_label()} className="label hidden gap-7 sm:flex">
           <NavLink href="#how" label={m.landing_nav_how()} />
           <NavLink href="#faq" label={m.landing_nav_faq()} />

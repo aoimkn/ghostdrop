@@ -68,7 +68,6 @@ function Facts() {
 export function Hero() {
   return (
     <section
-      id="top"
       className={`relative overflow-hidden pt-[clamp(48px,8vw,96px)] pb-[clamp(64px,9vw,120px)] ${GUTTER}`}
     >
       <div className={`flex flex-col items-center gap-[clamp(40px,6vw,64px)] ${COLUMN}`}>
