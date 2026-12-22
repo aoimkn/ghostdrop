@@ -1,6 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 
 import { open, PHONE, signUp, untilServiceWorkerControls } from "./helpers";
+import { m } from "~/app/paraglide/messages";
 
 // What the browser sends when another app shares with the installed ghostdrop.
 async function share(page: Page) {
@@ -39,7 +40,7 @@ test("content shared from another app opens ready to send", async ({ browser }) 
   await untilServiceWorkerControls(page);
 
   await share(page);
-  await expect(page.getByRole("heading", { name: "[drop_compose_title]" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: m.drop_compose_title() })).toBeVisible();
   await expect(page.getByText("photo.png")).toBeVisible();
   await expect(page.getByText(/^text\/plain/)).toBeVisible();
 });

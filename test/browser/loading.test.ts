@@ -1,6 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 
 import { open, PHONE, signUp } from "./helpers";
+import { m } from "~/app/paraglide/messages";
 
 // Holds the matching requests until the returned release is called.
 async function hold(page: Page, url: string) {
@@ -24,17 +25,17 @@ test("lists show skeleton rows while they load, and keep their rows while they r
   const drops = await hold(page, "**/api/drops");
   await page.reload();
   await expect(page.locator(".gd-skeleton").first()).toBeVisible();
-  await expect(page.getByRole("button", { name: "[drop_paste]" })).toBeEnabled();
+  await expect(page.getByRole("button", { name: m.drop_paste() })).toBeEnabled();
   drops();
-  await expect(page.getByText("[drop_pending_empty]")).toBeVisible();
+  await expect(page.getByText(m.drop_pending_empty())).toBeVisible();
 
   await page.goto("/settings");
   const deviceRows = page.locator(".gd-device");
   await expect(deviceRows.getByText("iPhone")).toBeVisible();
   const devices = await hold(page, "**/api/devices");
-  await page.getByRole("button", { name: "[device_rename]" }).click();
-  await page.getByLabel("[device_name_label]").fill("iPhone 2");
-  await page.getByRole("button", { name: "[device_rename_confirm]" }).click();
+  await page.getByRole("button", { name: m.device_rename() }).click();
+  await page.getByLabel(m.device_name_label()).fill("iPhone 2");
+  await page.getByRole("button", { name: m.device_rename_confirm() }).click();
   await expect(deviceRows.getByText("iPhone", { exact: true })).toBeVisible();
   await expect(page.locator(".gd-skeleton")).toHaveCount(0);
   devices();

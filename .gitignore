@@ -12,5 +12,4 @@
 /project.inlang/cache/
 
 # Playwright
-/test/browser/.generated/
 /test-results/

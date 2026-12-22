@@ -14,8 +14,7 @@ export default defineConfig({
     serviceWorkers: "block",
   },
   webServer: {
-    command: `node test/browser/prepare.ts && react-router build && vite preview --port ${PORT} --strictPort`,
-    env: { PARAGLIDE_PROJECT: "test/browser/.generated/project.inlang" },
+    command: `react-router build && vite preview --port ${PORT} --strictPort`,
     url: `http://localhost:${PORT}/sign-in`,
     reuseExistingServer: false,
   },

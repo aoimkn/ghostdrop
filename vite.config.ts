@@ -8,9 +8,7 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   plugins: [
-    // E2E builds point this at a copy whose messages are their own keys, so tests can find
-    // elements whatever the copy says.
-    paraglideVitePlugin({ project: process.env.PARAGLIDE_PROJECT ?? "./project.inlang" }),
+    paraglideVitePlugin({ project: "./project.inlang" }),
     cloudflare({ viteEnvironment: { name: "ssr" } }),
     tailwindcss(),
     reactRouter(),

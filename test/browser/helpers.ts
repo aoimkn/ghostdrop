@@ -1,6 +1,7 @@
 import { type Browser, expect, type Page } from "@playwright/test";
 
 import { attachAuthenticator, type Authenticator } from "./authenticator";
+import { m } from "~/app/paraglide/messages";
 
 export const PHONE = { width: 390, height: 844 };
 export const DESKTOP = { width: 1280, height: 800 };
@@ -35,24 +36,24 @@ export async function untilServiceWorkerControls(page: Page) {
 
 export async function signUp(page: Page, deviceName: string) {
   await page.goto("/sign-in");
-  await page.getByRole("link", { name: "[account_sign_up]" }).click();
-  await page.getByLabel("[passphrase_new_label]").fill(PASSPHRASE);
-  await page.getByLabel("[device_name_label]").fill(deviceName);
-  await page.getByRole("button", { name: "[account_sign_up]" }).click();
-  await expect(page.getByText("[drop_pending_title]")).toBeVisible();
+  await page.getByRole("link", { name: m.account_sign_up() }).click();
+  await page.getByLabel(m.passphrase_new_label()).fill(PASSPHRASE);
+  await page.getByLabel(m.device_name_label()).fill(deviceName);
+  await page.getByRole("button", { name: m.account_sign_up() }).click();
+  await expect(page.getByText(m.drop_pending_title())).toBeVisible();
 }
 
 export async function signInAs(page: Page, authenticator: Authenticator, from: Authenticator) {
   await authenticator.add(await from.credentials());
   await page.goto("/sign-in");
-  await page.getByRole("button", { name: "[account_sign_in]" }).click();
+  await page.getByRole("button", { name: m.account_sign_in() }).click();
   await expect(page).toHaveURL(/\/add-device$/);
 }
 
 export async function addDevice(page: Page, passphrase: string, deviceName: string) {
-  await page.getByLabel("[passphrase_label]").fill(passphrase);
-  await page.getByLabel("[device_name_label]").fill(deviceName);
-  await page.getByRole("button", { name: "[device_add]" }).click();
+  await page.getByLabel(m.passphrase_label()).fill(passphrase);
+  await page.getByLabel(m.device_name_label()).fill(deviceName);
+  await page.getByRole("button", { name: m.device_add() }).click();
 }
 
 function randomAddress(): string {

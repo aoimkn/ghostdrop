@@ -11,8 +11,8 @@ import {
 } from "react-router";
 
 import { defineLocaleStrategies } from "./lib/locale";
-import { m } from "./paraglide/messages";
-import { getLocale } from "./paraglide/runtime";
+import { m } from "~/app/paraglide/messages";
+import { getLocale } from "~/app/paraglide/runtime";
 import { ErrorScreen } from "./ui/error-screen";
 import { Logo } from "./ui/logo";
 import { pageMeta } from "./ui/meta";
