@@ -7,7 +7,7 @@
     "dev": "react-router dev",
     "build": "react-router build",
     "deploy": "cf deploy",
-    "typegen": "cf workers types && react-router typegen && paraglide-js compile --project ./project.inlang",
+    "typegen": "cf workers types && react-router typegen && paraglide-js compile --project ./project.inlang --output-structure locale-modules",
     "lint": "pnpm typegen && oxlint",
     "fmt": "oxfmt",
     "test:worker": "vitest run",
