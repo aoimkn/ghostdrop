@@ -17,8 +17,10 @@ function NavLink({ href, label }: { href: string; label: string }) {
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-10 border-b border-border/35 bg-surface-sunken/85 backdrop-blur">
-      <div className={`flex min-h-16 items-center justify-between gap-4 py-3 ${COLUMN} ${GUTTER}`}>
+    <header
+      className={`sticky top-0 z-10 border-b border-border/35 bg-surface-sunken/85 backdrop-blur ${GUTTER}`}
+    >
+      <div className={`flex min-h-16 items-center justify-between gap-4 py-3 ${COLUMN}`}>
         <Link to={LANDING_PATHS[getLocale()]} className="no-underline">
           <Logo />
         </Link>
