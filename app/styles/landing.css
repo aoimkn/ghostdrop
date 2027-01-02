@@ -1,127 +1,11 @@
 /* Motion on the landing page. Layout lives in Tailwind classes; only what utilities can't say is here. */
 
-/* Hero: the soul arrives on an arc, then one light source drifts around the mark. */
-
-@property --light-x {
-  syntax: "<percentage>";
-  inherits: true;
-  initial-value: -8%;
-}
-@property --light-y {
-  syntax: "<percentage>";
-  inherits: true;
-  initial-value: -12%;
-}
+/* Hero: the mark at its largest, where there is room for a deeper shade. */
 
 .hero-mark {
-  filter: drop-shadow(0 -4px 10px color-mix(in srgb, var(--accent) 55%, transparent))
-    drop-shadow(0 0 1.5px color-mix(in srgb, var(--ink) 70%, transparent));
-  /* Two cycles of unequal length, so the light's path never settles into an obvious loop. */
-  animation:
-    light-x 10s linear 1.6s infinite alternate both,
-    light-y 6.7s linear 1.6s infinite alternate both;
-}
-
-/* Long slow drifts broken by a quick sweep. */
-@keyframes light-x {
-  0% {
-    --light-x: -8%;
-    animation-timing-function: ease-in-out;
-  }
-  10% {
-    --light-x: 8%;
-    animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1);
-  }
-  22% {
-    --light-x: 70%;
-    animation-timing-function: ease-out;
-  }
-  62% {
-    --light-x: 80%;
-    animation-timing-function: ease-in;
-  }
-  100% {
-    --light-x: 118%;
-  }
-}
-@keyframes light-y {
-  0% {
-    --light-y: -12%;
-    animation-timing-function: ease-in-out;
-  }
-  22% {
-    --light-y: -10%;
-    animation-timing-function: cubic-bezier(0.6, 0, 0.25, 1);
-  }
-  37% {
-    --light-y: 40%;
-    animation-timing-function: ease-out;
-  }
-  100% {
-    --light-y: 55%;
-  }
-}
-
-/* The mark carries no shading of its own: both parts are lit from the one moving light. The vessel's
-   outline is a mask set where the mark is drawn. */
-.hero-vessel {
-  background: radial-gradient(
-    circle at var(--light-x) var(--light-y),
-    #fff,
-    color-mix(in srgb, var(--ink) 75%, var(--accent)) 12%,
-    var(--accent) 32%,
-    color-mix(in srgb, var(--accent) 35%, var(--surface-sunken)) 58%,
-    color-mix(in srgb, var(--accent) 14%, var(--surface-sunken)) 85%
-  );
-}
-.hero-soul {
-  background: radial-gradient(
-    circle at var(--light-x) var(--light-y),
-    #fff,
-    color-mix(in srgb, var(--signal) 70%, #fff) 14%,
-    var(--signal) 34%,
-    color-mix(in srgb, var(--signal) 30%, var(--surface-sunken)) 80%
-  );
-}
-
-/* The arc comes from moving sideways and downwards on different easings. */
-.hero-arrive-x {
-  animation: arrive-x 1.4s cubic-bezier(0.25, 0.45, 0.3, 1) 0.2s both;
-}
-.hero-arrive-y {
-  animation: arrive-y 1.4s cubic-bezier(0.55, 0.05, 0.35, 1) 0.2s both;
-}
-.hero-arrive-grow {
-  animation: arrive-grow 1.4s cubic-bezier(0.3, 0.6, 0.3, 1) 0.2s both;
-}
-@keyframes arrive-x {
-  from {
-    transform: translateX(265%);
-  }
-}
-@keyframes arrive-y {
-  from {
-    transform: translateY(-113%);
-  }
-}
-@keyframes arrive-grow {
-  from {
-    transform: scale(0.4);
-    opacity: 0;
-  }
-  25% {
-    opacity: 0.85;
-  }
-}
-
-/* The soul's part of the backlight comes on once it has arrived. */
-.hero-backlight-soul {
-  animation: fade-in 0.6s ease-out 1.3s both;
-}
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
+  --mark-size: calc(min(360px, 70vw) * 0.62);
+  --shade-mid: 35%;
+  --shade-far: 14%;
 }
 
 /*
@@ -352,12 +236,8 @@
   }
 }
 
-/* Without motion the page shows its resting states: the mark lit from the upper left, and the drop
-   waiting to be received. */
+/* Without motion the demo shows its resting state: the drop waiting to be received. */
 @media (prefers-reduced-motion: reduce) {
-  .hero-mark,
-  .hero-mark *,
-  .hero-backlight-soul,
   .demo * {
     animation: none;
   }
