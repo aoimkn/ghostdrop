@@ -1,4 +1,7 @@
-# ghostdrop Specification
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/wordmark-dark.svg">
+  <img src="docs/wordmark-light.svg" alt="ghostdrop" width="360">
+</picture>
 
 ## 1. Overview
 
